@@ -30,6 +30,16 @@ tmp/
 **/memory-cache/
 **/gateway-cache/
 
+# author ingestion working directories
+toutiao-author-clone/ingestion/workspace/
+toutiao-author-clone/ingestion/tmp/
+toutiao-author-clone/ingestion/downloads/
+toutiao-author-clone/ingestion/raw/
+toutiao-author-clone/ingestion/fulltext/
+toutiao-author-clone/ingestion/cache/
+toutiao-author-clone/ingestion/output/fulltext/
+toutiao-author-clone/ingestion/output/raw/
+
 # OS and editor noise
 .DS_Store
 Thumbs.db

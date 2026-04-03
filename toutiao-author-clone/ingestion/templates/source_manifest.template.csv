@@ -1,0 +1,3 @@
+source_type,source_ref,author_hint,notes
+url,https://example.com/article-001,Author Alias,optional note
+file,workspace/raw/article-002.md,Author Alias,optional note

@@ -9,6 +9,7 @@ This directory is the Git-safe project package for the Toutiao author-clone work
 - `checklists/`: role-specific quality gates
 - `protocols/`: coordinator protocol and execution flow
 - `config-templates/`: OpenClaw-ready templates with relative or example paths only
+- `ingestion/`: Git-safe article ingestion and purification pipeline
 - `docs/`: human-readable design notes
 - `tests/`: real chain test inputs, outputs, and postmortems
 

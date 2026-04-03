@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Author Clone Prompt Inputs",
+  "type": "object",
+  "required": [
+    "author_name",
+    "topic_rules",
+    "style_rules",
+    "banned_phrases",
+    "high_frequency_phrases"
+  ],
+  "properties": {
+    "author_name": { "type": "string" },
+    "topic_rules": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "style_rules": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "banned_phrases": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "high_frequency_phrases": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "headline_formulas": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "opening_formulas": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "progression_patterns": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "ending_formulas": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

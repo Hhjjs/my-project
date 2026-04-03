@@ -11,6 +11,7 @@ This runbook explains how to use the `toutiao-author-clone/` package as a Git-sa
 - `checklists/`: role quality gates
 - `protocols/`: coordinator and execution rules
 - `config-templates/`: importable templates only, no secrets
+- `ingestion/`: fetch/read/clean/dedupe/derive pipeline
 - `docs/`: human-readable design notes
 - `tests/`: real chain test cases and postmortems
 

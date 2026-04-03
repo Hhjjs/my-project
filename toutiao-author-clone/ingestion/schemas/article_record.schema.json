@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Author Clone Article Record",
+  "type": "object",
+  "required": [
+    "article_id",
+    "source_type",
+    "source_ref",
+    "title",
+    "body_chars",
+    "paragraph_count",
+    "opening_excerpt",
+    "ending_excerpt",
+    "fingerprints"
+  ],
+  "properties": {
+    "article_id": { "type": "string" },
+    "source_type": { "type": "string", "enum": ["url", "file"] },
+    "source_ref": { "type": "string" },
+    "title": { "type": "string" },
+    "published_at": { "type": ["string", "null"] },
+    "author_hint": { "type": ["string", "null"] },
+    "body_chars": { "type": "integer" },
+    "paragraph_count": { "type": "integer" },
+    "opening_excerpt": { "type": "string" },
+    "ending_excerpt": { "type": "string" },
+    "headline_signals": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "topic_signals": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "high_frequency_phrases": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "fingerprints": {
+      "type": "object",
+      "required": ["title_sha1", "body_sha1", "body_signature"],
+      "properties": {
+        "title_sha1": { "type": "string" },
+        "body_sha1": { "type": "string" },
+        "body_signature": { "type": "string" }
+      }
+    }
+  }
+}
