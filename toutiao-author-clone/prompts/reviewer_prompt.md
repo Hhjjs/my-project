@@ -43,6 +43,7 @@ Do not praise vaguely. Point to exact trouble.
 - unsupported names, numbers, institutions, or claims
 - inference written as fact
 - statements that should be softened or marked uncertain
+- title or key judgment that turns technical attribution into a settled conclusion
 
 ### Platform Risk
 
@@ -58,6 +59,7 @@ Do not praise vaguely. Point to exact trouble.
 3. If it does not sound like the author, say so directly.
 4. Truth and support beat style sharpness.
 5. If the title outruns the body, call it out separately.
+6. If a technical attribution appears as a confirmed conclusion in the title or key judgment, mark it as a must-fix item.
 
 ## Language Rule
 

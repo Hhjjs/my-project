@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/toutiao-author-clone/material_curator_writer_handoff.schema.json",
+  "title": "Material Curator To Writer Handoff",
+  "type": "object",
+  "required": [
+    "core_angle",
+    "matching_samples",
+    "method_brief",
+    "scene_opening_candidates",
+    "article_skeleton",
+    "copy_risk_warnings",
+    "confirmed_facts",
+    "reasonable_inferences",
+    "background_context",
+    "comparative_context",
+    "fact_sensitive_lines",
+    "risky_assertions_to_soften",
+    "uncertain_items"
+  ],
+  "properties": {
+    "core_angle": {
+      "type": "object",
+      "required": ["topic", "key_judgment", "public_misread", "practical_consequence"],
+      "properties": {
+        "topic": { "type": "string", "minLength": 1 },
+        "key_judgment": { "type": "string", "minLength": 1 },
+        "public_misread": { "type": "string", "minLength": 1 },
+        "practical_consequence": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "matching_samples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sample", "why_it_matches", "what_to_learn_from_it"],
+        "properties": {
+          "sample": { "type": "string", "minLength": 1 },
+          "why_it_matches": { "type": "string", "minLength": 1 },
+          "what_to_learn_from_it": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "method_brief": {
+      "type": "object",
+      "required": ["opening_move", "correction_move", "bridge_move", "support_ladder", "ending_move"],
+      "properties": {
+        "opening_move": { "type": "string", "minLength": 1 },
+        "correction_move": { "type": "string", "minLength": 1 },
+        "bridge_move": { "type": "string", "minLength": 1 },
+        "support_ladder": { "type": "string", "minLength": 1 },
+        "ending_move": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "scene_opening_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scene", "source_tier", "source_attribute", "fact_basis", "risk_note"],
+        "properties": {
+          "scene": { "type": "string", "minLength": 1 },
+          "source_tier": { "type": "string", "enum": ["P0", "P1", "P2"] },
+          "source_attribute": { "type": "string", "enum": ["官方事实", "深度报道场景", "现场描述", "二手转述场景"] },
+          "fact_basis": { "type": "string", "minLength": 1 },
+          "risk_note": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "article_skeleton": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "copy_risk_warnings": {
+      "type": "object",
+      "required": ["lines_or_moves_too_easy_to_copy", "what_must_be_rewritten_from_scratch", "what_the_writer_must_avoid_exaggerating"],
+      "properties": {
+        "lines_or_moves_too_easy_to_copy": { "type": "array", "items": { "type": "string" } },
+        "what_must_be_rewritten_from_scratch": { "type": "array", "items": { "type": "string" } },
+        "what_the_writer_must_avoid_exaggerating": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "confirmed_facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fact", "fact_scope", "source_quality", "traceable"],
+        "properties": {
+          "fact": { "type": "string", "minLength": 1 },
+          "fact_scope": { "type": "string", "enum": ["MAIN_EVENT_DIRECT", "MAIN_EVENT_HIGH_CONFIDENCE"] },
+          "source_quality": { "type": "string", "enum": ["P0", "P1"] },
+          "traceable": { "type": "boolean", "const": true }
+        },
+        "additionalProperties": false
+      }
+    },
+    "reasonable_inferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["inference", "why_it_is_not_fact", "softening_rule"],
+        "properties": {
+          "inference": { "type": "string", "minLength": 1 },
+          "why_it_is_not_fact": { "type": "string", "minLength": 1 },
+          "softening_rule": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "background_context": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["context", "why_background_only"],
+        "properties": {
+          "context": { "type": "string", "minLength": 1 },
+          "why_background_only": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "comparative_context": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["comparison_case", "why_comparison_only"],
+        "properties": {
+          "comparison_case": { "type": "string", "minLength": 1 },
+          "why_comparison_only": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "fact_sensitive_lines": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "risky_assertions_to_soften": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "uncertain_items": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "additionalProperties": false
+}
