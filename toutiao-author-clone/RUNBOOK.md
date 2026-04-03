@@ -61,13 +61,15 @@ Use real tasks, not abstract meta questions.
 
 Recommended test order:
 
-1. feed 10 candidate topics to `topic_selector`
-2. send the chosen topic to `material_curator`
-3. send the brief and approved facts to `writer`
-4. send the draft to `reviewer`
-5. send the reviewed draft to `formatter`
+1. for manual mode, feed 10 candidate topics to `topic_selector`
+2. for auto-topic mode, let `topic_selector` run a lightweight recent-news scan first
+3. send the chosen topic to `material_curator`
+4. send the brief and approved facts to `writer`
+5. send the draft to `reviewer`
+6. send the reviewed draft to `formatter`
 
 Use the `tests/round-001-vanke/` assets as the baseline example.
+Use `tests/round-004-topic-selector-auto-search/` when the first exposed problem is topic-selector timeout.
 
 ## Rollback method
 

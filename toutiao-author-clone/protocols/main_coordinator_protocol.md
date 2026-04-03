@@ -31,11 +31,17 @@ Unless the user explicitly interrupts the process, always work in this order:
 
 3. collect outputs and decide whether the next step is allowed
 
-4. stop the pipeline if:
+4. when the user asks for today's topics, latest topics, or automatic topic discovery:
+   - start with `topic_selector` only
+   - let `topic_selector` do a lightweight recent-news scan first
+   - do not push into `material_curator` until `topic_selector` returns a viable `PICK_1`
+
+5. stop the pipeline if:
    - topic fit is weak
    - facts are too thin
    - reviewer says title outruns evidence
    - reviewer says the draft does not sound like Piaodang Wugenshu
+   - topic_selector times out before producing a viable top-three shortlist
 
 ## Non-Negotiable Rules
 
@@ -44,6 +50,9 @@ Unless the user explicitly interrupts the process, always work in this order:
 3. Do not let `writer` browse the web on its own.
 4. Do not skip `reviewer` before final output.
 5. Do not let `formatter` change factual meaning.
+6. In auto-topic mode, do not make `topic_selector` reread large raw sample files.
+7. In auto-topic mode, prefer a fast scan plus author-fit filter over deep browsing.
+8. If `topic_selector` times out, retry with a lighter scan scope before changing other roles.
 
 ## Source Of Truth
 
