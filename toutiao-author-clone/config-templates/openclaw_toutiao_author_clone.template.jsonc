@@ -1,0 +1,230 @@
+﻿{
+  // Near-runnable draft for a Toutiao-only editorial stack.
+  // Purpose: one main coordinator plus five specialized subagents.
+  // WeChat stays untouched for now and is not part of this runtime.
+
+  "agents": {
+    "defaults": {
+      "workspace": "./workspace",
+      "subagents": {
+        "maxConcurrent": 4,
+        "archiveAfterMinutes": 60,
+        "model": "openai/gpt-5.1",
+        "thinking": "medium"
+      },
+      "memorySearch": {
+        "enabled": true,
+        "provider": "ollama",
+        "model": "bge-m3",
+        "fallback": "none",
+        "sources": [],
+        "extraPaths": [
+          "author-lib/content",
+          "author-lib/style"
+        ],
+        "cache": {
+          "enabled": true,
+          "maxEntries": 50000
+        }
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "default": true,
+        "name": "Toutiao Chief Editor",
+        "workspace": "./workspace",
+        "tools": {
+          "alsoAllow": [
+            "subagents",
+            "sessions_spawn",
+            "sessions_list",
+            "sessions_history",
+            "session_status",
+            "memory_search",
+            "memory_get"
+          ]
+        },
+        "subagents": {
+          "allowAgents": [
+            "topic_selector",
+            "material_curator",
+            "writer",
+            "reviewer",
+            "formatter"
+          ]
+        },
+        "skills": [
+          "toutiao-editorial-pipeline"
+        ]
+      },
+      {
+        "id": "topic_selector",
+        "name": "Toutiao Topic Selector",
+        "workspace": "./workspace",
+        "tools": {
+          "allow": [
+            "read",
+            "memory_search",
+            "memory_get",
+            "web_search",
+            "web_fetch",
+            "sessions_history",
+            "session_status"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "apply_patch",
+            "exec",
+            "process",
+            "gateway",
+            "cron",
+            "message"
+          ]
+        },
+        "skills": [
+          "toutiao-topic-selector"
+        ]
+      },
+      {
+        "id": "material_curator",
+        "name": "Toutiao Material Curator",
+        "workspace": "./workspace",
+        "tools": {
+          "allow": [
+            "read",
+            "memory_search",
+            "memory_get",
+            "sessions_history",
+            "session_status"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "apply_patch",
+            "exec",
+            "process",
+            "gateway",
+            "cron",
+            "message"
+          ]
+        },
+        "skills": [
+          "toutiao-material-curator"
+        ]
+      },
+      {
+        "id": "writer",
+        "name": "Toutiao Article Writer",
+        "workspace": "./workspace",
+        "tools": {
+          "allow": [
+            "read",
+            "write",
+            "edit",
+            "apply_patch",
+            "memory_search",
+            "memory_get",
+            "sessions_history",
+            "session_status"
+          ],
+          "deny": [
+            "web_search",
+            "web_fetch",
+            "gateway",
+            "cron"
+          ]
+        },
+        "skills": [
+          "toutiao-writer"
+        ]
+      },
+      {
+        "id": "reviewer",
+        "name": "Toutiao Fact And Risk Reviewer",
+        "workspace": "./workspace",
+        "tools": {
+          "allow": [
+            "read",
+            "memory_search",
+            "memory_get",
+            "web_search",
+            "web_fetch",
+            "sessions_history",
+            "session_status"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "apply_patch",
+            "exec",
+            "process",
+            "gateway",
+            "cron",
+            "message"
+          ]
+        },
+        "skills": [
+          "toutiao-reviewer"
+        ]
+      },
+      {
+        "id": "formatter",
+        "name": "Toutiao Packaging Formatter",
+        "workspace": "./workspace",
+        "tools": {
+          "allow": [
+            "read",
+            "memory_search",
+            "memory_get",
+            "sessions_history",
+            "session_status"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "apply_patch",
+            "web_search",
+            "web_fetch",
+            "exec",
+            "process",
+            "gateway",
+            "cron",
+            "message"
+          ]
+        },
+        "skills": [
+          "toutiao-formatter"
+        ]
+      }
+    ]
+  },
+
+  "tools": {
+    "subagents": {
+      "tools": {
+        "deny": [
+          "gateway",
+          "cron"
+        ]
+      }
+    }
+  },
+
+  "session": {
+    "dmScope": "per-channel-peer",
+    "agentToAgent": {
+      "maxPingPongTurns": 5
+    }
+  },
+
+  "skills": {
+    "load": {
+      "watch": true,
+      "watchDebounceMs": 250
+    }
+  }
+}
+
+

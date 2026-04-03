@@ -1,0 +1,43 @@
+﻿# Repository-wide ignores for author-clone packaging
+
+# secrets
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+
+# tokens and credentials
+*token*
+*secret*
+*credential*
+
+# runtime logs and caches
+logs/
+*.log
+cache/
+.cache/
+.tmp/
+tmp/
+
+# OpenClaw runtime state
+.openclaw/
+**/sessions/
+**/session-store/
+**/history/
+**/memory-cache/
+**/gateway-cache/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local machine artifacts
+*.swp
+*.swo
+*.bak
+*~
