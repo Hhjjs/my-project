@@ -1,0 +1,69 @@
+{
+  "author_name": "Piaodang Wugenshu",
+  "topic_rules": [
+    "company-industry",
+    "general-judgment",
+    "geopolitics",
+    "livelihood-price",
+    "property"
+  ],
+  "style_rules": [
+    "open with pressure",
+    "correct a public misread early",
+    "bridge from event to structure",
+    "keep paragraphs short",
+    "end with a verdict"
+  ],
+  "banned_phrases": [
+    "值得注意的是",
+    "不难发现",
+    "在某种程度上",
+    "随着",
+    "综上所述",
+    "从某种意义上说",
+    "在当下语境下",
+    "赋能",
+    "闭环",
+    "矩阵"
+  ],
+  "high_frequency_phrases": [
+    "同比增长",
+    "新能源汽",
+    "能源汽车",
+    "这意味着",
+    "也就是说",
+    "这个数字",
+    "个百分点",
+    "霍尔木兹",
+    "尔木兹海",
+    "木兹海峡",
+    "意味着什",
+    "味着什么",
+    "真金白银",
+    "已经不是",
+    "出了一个",
+    "出口管制",
+    "亿美元的",
+    "进口来源",
+    "国际市场",
+    "中国企业"
+  ],
+  "headline_formulas": [
+    "direct-judgment",
+    "not-A-but-B",
+    "number-plus-judgment",
+    "question-hook",
+    "surface-vs-real"
+  ],
+  "opening_formulas": [
+    "direct-judgment-first",
+    "hard-number-first"
+  ],
+  "progression_patterns": [
+    "fact -> misread -> reversal -> structure -> verdict"
+  ],
+  "ending_formulas": [
+    "open-verdict",
+    "verdict-reversal"
+  ]
+}

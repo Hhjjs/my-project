@@ -43,3 +43,9 @@ The pipeline is designed to avoid storing large full-text article bodies inside 
 Use:
 
 `python toutiao-author-clone/ingestion/scripts/build_author_clone_assets.py --help`
+
+## Refresh command
+
+To rebuild and sync the generated author package in one command, use:
+
+`python toutiao-author-clone/ingestion/scripts/refresh_author_package.py --help`

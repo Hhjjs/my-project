@@ -38,6 +38,23 @@ Suggested sync steps:
 5. merge `config-templates/openclaw_toutiao_author_clone.template.jsonc` into the target OpenClaw config
 6. adjust only environment-specific values such as provider names, workspace root, and mounted content paths
 
+## Refresh generated author package
+
+Use one command to rebuild ingestion outputs and sync the generated package:
+
+```bash
+python toutiao-author-clone/ingestion/scripts/refresh_author_package.py \
+  --author-slug piaodangwugenshu \
+  --author-name "Piaodang Wugenshu" \
+  --file-list toutiao-author-clone/ingestion/tmp/piaodang_file_list.txt
+```
+
+This command refreshes:
+
+- `toutiao-author-clone/rules/generated/<author-slug>/`
+- `toutiao-author-clone/prompts/generated/<author-slug>/`
+- `toutiao-author-clone/docs/generated/`
+
 ## Testing method
 
 Use real tasks, not abstract meta questions.

@@ -1,0 +1,20 @@
+{
+  "author_slug": "piaodangwugenshu",
+  "author_name": "Piaodang Wugenshu",
+  "generated_at": "2026-04-03T06:44:09.545319+00:00",
+  "derived_output_dir": "toutiao-author-clone/ingestion/examples/piaodangwugenshu",
+  "rules_generated_dir": "toutiao-author-clone/rules/generated/piaodangwugenshu",
+  "prompts_generated_dir": "toutiao-author-clone/prompts/generated/piaodangwugenshu",
+  "artifacts": {
+    "author_profile": "author_profile.generated.md",
+    "style_pack": "style_pack.generated.md",
+    "topic_pool": "topic_pool.generated.csv",
+    "style_pool": "style_pool.generated.csv",
+    "banned_phrases": "banned_phrases.generated.txt",
+    "high_frequency_phrases": "high_frequency_phrases.generated.txt",
+    "prompt_inputs": "prompt_inputs.generated.json",
+    "article_index": "article_index.csv",
+    "article_records": "article_records.jsonl",
+    "dedupe_report": "dedupe_report.json"
+  }
+}
